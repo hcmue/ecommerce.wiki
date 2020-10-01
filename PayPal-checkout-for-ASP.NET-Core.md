@@ -5,14 +5,16 @@ Base on the tutorial at https://github.com/paypal/PayPal-NET-SDK/tree/2.0-beta I
 or Open **Manage Nuget package** in Visual Studio, search and install **Paypal**
 
 ## 2. Creating a Payment
+### 2.1 Insert library
 ```cs
-//Insert library
 using System.Linq;
 using PayPal.Core;
 using PayPal.Payment;
+```
 
-            //Setup payment config
-            var environment = new SandboxEnvironment(ClientId, SecretKey);
+### 2.2 Setup payment config
+```cs
+            var environment = new SandboxEnvironment(ClientAppId, SecretKey);
             var client = new PayPalHttpClient(environment);
 
             #region Create payment (just example)
@@ -68,7 +70,12 @@ using PayPal.Payment;
                     PaymentMethod = "paypal"
                 }
             };
+```
+* ClientAppId, SecretKey: config of Paypal Application
+* RedirectUrls: define URL of some actions to handle payment results.
 
+### 2.3 Process payment
+```cs
             PaymentCreateRequest request = new PaymentCreateRequest();
             request.RequestBody(payment);
 
