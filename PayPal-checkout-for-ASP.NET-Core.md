@@ -97,13 +97,14 @@ using PayPal.Payment;
                     }
                 }
 
-                //Process when Checkout with Paypal success
+                return Redirect(paypalRedirectUrl);
             }
             catch (HttpException httpException)
             {
                 var statusCode = httpException.StatusCode;
                 var debugId = httpException.Headers.GetValues("PayPal-Debug-Id").FirstOrDefault();
 
-                //Process when Checkout with Paypal fail
+                //Process when Checkout with Paypal fails
+                return Redirect("/Paypal/CheckoutFail");
             }
 ```
